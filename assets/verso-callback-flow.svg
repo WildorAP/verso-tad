@@ -1,0 +1,62 @@
+<svg width="680" height="414" viewBox="0 0 680 414" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- ACTOR 1: STELLAR WALLET -->
+  <rect x="14" y="10" width="186" height="50" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="107" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8" letter-spacing="0.05em">STELLAR WALLET</text>
+  <text x="107" y="50" text-anchor="middle" font-size="9.5" fill="#3b82f6">Lobstr / Freighter / Vibrant</text>
+
+  <!-- ACTOR 2: ANCHOR PLATFORM -->
+  <rect x="247" y="10" width="186" height="50" rx="9" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="340" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1" letter-spacing="0.05em">ANCHOR PLATFORM</text>
+  <text x="340" y="50" text-anchor="middle" font-size="9.5" fill="#0284c7">SDF · Java/Kotlin · Railway</text>
+
+  <!-- ACTOR 3: VERSO BACKEND -->
+  <rect x="480" y="10" width="186" height="50" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="573" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46" letter-spacing="0.05em">VERSO BACKEND</text>
+  <text x="573" y="50" text-anchor="middle" font-size="9.5" fill="#059669">VERSO · fiat + compliance</text>
+
+  <!-- LIFELINES -->
+  <line x1="107" y1="60" x2="107" y2="292" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="340" y1="60" x2="340" y2="292" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="573" y1="60" x2="573" y2="292" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- ACTIVATION BOXES -->
+  <rect x="103" y="78" width="8" height="200" rx="2" fill="#bfdbfe"/>
+  <rect x="336" y="88" width="8" height="190" rx="2" fill="#bae6fd"/>
+  <rect x="569" y="148" width="8" height="76" rx="2" fill="#bbf7d0"/>
+
+  <!-- STEP 1: Wallet → Anchor — deposit request -->
+  <rect x="113" y="82" width="218" height="14" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="222" y="93" text-anchor="middle" font-size="8.5" fill="#475569" font-weight="700">1 · deposit request (SEP-24)</text>
+  <line x1="111" y1="102" x2="333" y2="102" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- STEP 2: Anchor → Django — POST /callbacks/deposit -->
+  <rect x="353" y="144" width="215" height="14" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="460" y="155" text-anchor="middle" font-size="8.5" fill="#475569" font-weight="700">2 · POST /callbacks/deposit</text>
+  <line x1="348" y1="163" x2="566" y2="163" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- STEP 3: Django → Anchor — response (dashed) -->
+  <rect x="344" y="200" width="228" height="14" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="458" y="211" text-anchor="middle" font-size="8.5" fill="#065f46" font-weight="700">3 ← { instructions, reference }</text>
+  <line x1="566" y1="220" x2="348" y2="220" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+
+  <!-- STEP 4: Anchor → Wallet — SEP-24 formatted response (dashed) -->
+  <rect x="107" y="256" width="228" height="14" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="221" y="267" text-anchor="middle" font-size="8.5" fill="#1d4ed8" font-weight="700">4 ← SEP-24 formatted response</text>
+  <line x1="333" y1="276" x2="111" y2="276" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+
+  <!-- STEP 5: Lobstr note box -->
+  <rect x="14" y="296" width="186" height="48" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="107" y="317" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">5 · Lobstr displays:</text>
+  <text x="107" y="334" text-anchor="middle" font-size="8.5" fill="#1e40af">"Transfer S/3,700 to BCP 191-XXXXX"</text>
+
+  <!-- PRINCIPLE NOTE -->
+  <rect x="14" y="360" width="652" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="340" y="379" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Django handles only fiat + compliance logic</text>
+  <text x="340" y="396" text-anchor="middle" font-size="9" fill="#64748b">SEP protocol (SEP-1 · SEP-10 · SEP-24 · SEP-38) is fully managed by the Anchor Platform</text>
+</svg>
